@@ -1701,7 +1701,10 @@ function showResult() {
     pctEl.style.display = poziom === 'pct'  ? '' : 'none'
     ship.style.display  = poziom === 'ship' ? '' : 'none'
 
-    label.textContent = poziom === 'gift' ? 'Prezent gratis'
+    // Linda Nguyenova (2026-11-30): „yes, please change headline to: PL: Prezent za 1 grosz".
+    // Misio NIE jest gratis — kosztuje 1 grosz przy zamowieniu nad 169 zl, wiec „gratis"
+    // bylo nieprawda.
+    label.textContent = poziom === 'gift' ? 'Prezent za 1 grosz'
                       : poziom === 'pct'  ? 'RABAT NA ZAKUPY'
                       : 'na Twoje zakupy'
     // „Kod rabatowy" jest prawda TYLKO przy znizce; przy dostawie i prezencie to nie rabat.

@@ -1704,7 +1704,10 @@ function showResult() {
     pctEl.style.display = poziom === 'pct'  ? '' : 'none'
     ship.style.display  = poziom === 'ship' ? '' : 'none'
 
-    label.textContent = poziom === 'gift' ? 'Dárek zdarma'
+    // Linda Nguyenova (2026-11-30): „yes, please change headline to: CZ: Dárek za 1 Kč".
+    // Misio NIE jest gratis — kosztuje 1 Kc przy zamowieniu nad 1 190 Kc, wiec „zdarma"
+    // bylo nieprawda.
+    label.textContent = poziom === 'gift' ? 'Dárek za 1 Kč'
                       : poziom === 'pct'  ? 'SLEVA NA NÁKUP'
                       : 'na tvůj nákup'
     // „Kód slevy" jest prawda TYLKO przy znizce; przy dostawie i prezencie to nie rabat.
