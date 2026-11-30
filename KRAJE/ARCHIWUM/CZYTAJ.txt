@@ -1,0 +1,12 @@
+NADMIAROWE KODY QR — NIE ROZSYLAC
+=================================
+Oba prowadza do https://lds-lindt-gift-catcher.mdmresearch.com/fr-gift.html
+
+Ten adres NADAL DZIALA i serwuje dokladnie te sama gre co /fr.html
+(Dockerfile tworzy go kopiujac fr.html przy budowaniu obrazu). Zostaje
+wlaczony, bo te kody mogly juz trafic do klientki i musza prowadzic
+do zywej strony.
+
+OBOWIAZUJACY kod QR dla Francji: KRAJE/qr-fr.png  ->  /fr.html
+
+Zarchiwizowane 2026-11-30 przy porzadkowaniu wersji francuskiej.
