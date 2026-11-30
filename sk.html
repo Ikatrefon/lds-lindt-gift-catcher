@@ -802,14 +802,17 @@
     <h2 id="result-title">Skvelá práca!</h2>
     <div class="result-score">Tvoje skóre: <strong id="result-score-val">0</strong></div>
     <div class="discount-box" id="discount-box">
-      <img src="ELEMENTY/gift-placeholder.png" class="gift-img" id="result-gift" alt="">
+      <img src="ELEMENTY/teddy-gift-100g.png" class="gift-img" id="result-gift" alt="">
       <div class="discount-pct" id="result-pct">10%</div>
       <div class="discount-ship" id="result-ship">DOPRAVA<br>ZADARMO</div>
       <div class="discount-label" id="result-label">ZĽAVA NA NÁKUP</div>
-      <div class="discount-product" id="result-product">Lindor Mini Darčekové Balenie 75&nbsp;g</div>
+      <div class="discount-product" id="result-product">TEDDY mliečna čokoláda 100&nbsp;g</div>
+      <!-- UWAGA: 39 € to ATRAPA. Tabela klientki podaje progi tylko dla CZ/HU/PL
+           (1 190 Kč / 13 900 HUF / 169 zł), dla euro NIE PODALA zadnego.
+           Michal zapytal 2026-11-30 — podmienic po odpowiedzi. -->
       <div class="discount-cond" id="result-cond">k nákupu nad 39&nbsp;€</div>
       <div class="code-label" id="result-codelabel">Zľavový kód</div>
-      <div class="discount-code" id="result-code">LINDTSK10</div>
+      <div class="discount-code" id="result-code">LINDT10</div>
       <button class="btn-copy" id="btn-copy" onclick="onCopyBtn()">KOPÍROVAŤ KÓD</button>
     </div>
     <div class="result-note" id="result-note"></div>
@@ -1701,13 +1704,16 @@ function showResult() {
     pctEl.style.display = poziom === 'pct'  ? '' : 'none'
     ship.style.display  = poziom === 'ship' ? '' : 'none'
 
-    label.textContent = poziom === 'gift' ? 'Darček zadarmo'
+    // Linda Nguyenova (2026-11-30): „SK: Darček za 1 cent". Misio kosztuje 1 cent,
+    // wiec „zadarmo" bylo nieprawda.
+    label.textContent = poziom === 'gift' ? 'Darček za 1 cent'
                       : poziom === 'pct'  ? 'ZĽAVA NA NÁKUP'
                       : 'na tvoj nákup'
     // „Zľavový kód" jest prawda TYLKO przy znizce; przy dostawie i prezencie to nie rabat.
     kodLbl.textContent = poziom === 'pct' ? 'Zľavový kód' : 'Tvoj kód'
     document.getElementById('result-code').textContent =
-      poziom === 'gift' ? 'LINDTSKGIFT' : poziom === 'pct' ? 'LINDTSK10' : 'LINDTSKSHIP'
+      // Kody z tabeli klientki (2026-11-27), kolumna CEE.
+      poziom === 'gift' ? 'TEDDYSK' : poziom === 'pct' ? 'LINDT10' : 'LINDTSHIP'
 
     note.innerHTML = 'Platí iba online na lindt.sk do 31. 12. 2026.'
     rs.classList.add(poziom === 'gift' ? 'gift' : 'pct')
