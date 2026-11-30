@@ -1714,7 +1714,10 @@ function showResult() {
       // dla CZ/SK/HU, prezentowy z koncowka kraju.
       poziom === 'gift' ? 'TEDDYHU' : poziom === 'pct' ? 'LINDT10' : 'LINDTSHIP'
 
-    note.innerHTML = 'Kizárólag online, a lindt.hu oldalon érvényes 2026. 12. 31-ig.'
+    // Data wegierska ma kolejnosc rok-miesiac-dzien, wiec jest dluga i lamala sie
+    // tak, ze rok zostawal na koncu pierwszej linii, a „12. 31-ig" spadalo do drugiej.
+    // Twarde spacje trzymaja ja w calosci — przenosi sie do drugiej linii jako blok.
+    note.innerHTML = 'Kizárólag online, a lindt.hu oldalon érvényes 2026.&nbsp;12.&nbsp;31-ig.'
     rs.classList.add(poziom === 'gift' ? 'gift' : 'pct')
   }
   document.getElementById('hud').style.display = 'none'   // HUD chowamy dopiero teraz (był widoczny przez outro)
