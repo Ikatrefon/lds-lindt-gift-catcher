@@ -811,7 +811,7 @@
            gdzie stala atrapa 39 €). To jedyny prog, ktorego nie bylo w jej tabeli kodow. -->
       <div class="discount-cond" id="result-cond">k nákupu nad 30&nbsp;€</div>
       <div class="code-label" id="result-codelabel">Zľavový kód</div>
-      <div class="discount-code" id="result-code">LINDT10</div>
+      <div class="discount-code" id="result-code">TEDDY2026</div>
       <button class="btn-copy" id="btn-copy" onclick="onCopyBtn()">KOPÍROVAŤ KÓD</button>
     </div>
     <div class="result-note" id="result-note"></div>
@@ -1712,7 +1712,7 @@ function showResult() {
     kodLbl.textContent = poziom === 'pct' ? 'Zľavový kód' : 'Tvoj kód'
     document.getElementById('result-code').textContent =
       // Kody z tabeli klientki (2026-11-27), kolumna CEE.
-      poziom === 'gift' ? 'TEDDYSK' : poziom === 'pct' ? 'LINDT10' : 'LINDTSHIP'
+      poziom === 'gift' ? 'TEDDYSK' : poziom === 'pct' ? 'TEDDY2026' : 'LINDTSHIP'
 
     note.innerHTML = 'Platí iba online na lindt.sk do 31. 12. 2026.'
     rs.classList.add(poziom === 'gift' ? 'gift' : 'pct')
